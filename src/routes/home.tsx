@@ -1,12 +1,9 @@
 import custom520 from "@/assets/web/custom-520.webp";
 import custom1040 from "@/assets/web/custom-1040.webp";
 import live520 from "@/assets/web/live-520.webp";
-import logo240 from "@/assets/web/logo-240.webp";
-import logo480 from "@/assets/web/logo-480.webp";
-import logo908 from "@/assets/web/logo-908.webp";
+import hero560 from "@/assets/web/hero-560.webp";
+import hero929 from "@/assets/web/hero-929.webp";
 import logos520 from "@/assets/web/logos-520.webp";
-import splash560 from "@/assets/web/splash-560.webp";
-import splash1120 from "@/assets/web/splash-1120.webp";
 import { ComicButton } from "@/components/ComicButton";
 import { PicturePanel } from "@/components/PicturePanel";
 import { QuoteBubble } from "@/components/QuoteBubble";
@@ -17,7 +14,6 @@ import { fetchContent } from "@/lib/content";
 import { customFrom, dollars, type Prices } from "@/lib/estimate";
 import { CATEGORIES, describePicture, fetchGallery, picturePath, sized, type QuoteType } from "@/lib/gallery";
 import { pageMeta, quotePath, SITE } from "@/lib/site";
-import { Link } from "react-router";
 import type { Route } from "./+types/home";
 
 const TITLE = "Speedydoodle Studios | Party caricatures by Mike Arnold";
@@ -119,29 +115,19 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
     <main>
       {/* 1. Hero. It is on the first screen, so its entrance runs at page load.
           The wide layout has two columns: the words and the buttons, then the artwork.
+          The artwork holds the logo, at its bottom.
           The phone layout (below 768 pixels) has one column, and the artwork is on the
-          first screen: the logo, the band, the artwork, the sentence. There, the block of
-          words gives its parts to the grid ("contents"), and each part has its place. The
+          first screen: the artwork, the band, the sentence. There, the block of words
+          gives its parts to the grid ("contents"), and each part has its place. The
           headline and the buttons do not show. */}
       <Reveal mode="load" dots className="overflow-hidden px-page pt-4 max-md:pb-9 md:pt-[clamp(48px,8vw,96px)]">
         <div className="mx-auto grid max-w-content items-end gap-4 md:grid-cols-[1.05fr_1fr] md:gap-8">
-          <Link to="/" aria-label={`${SITE.name}, home`} className="order-1 w-[80vw] max-w-[420px] justify-self-center md:hidden" data-m style={delay(0)}>
-            <img
-              src={logo480}
-              srcSet={`${logo240} 240w, ${logo480} 480w, ${logo908} 908w`}
-              sizes="(max-width: 525px) 80vw, 420px"
-              width={908}
-              height={330}
-              alt={SITE.name}
-              className="block h-auto w-full"
-            />
-          </Link>
           <div className="self-center max-md:contents md:pb-[clamp(48px,8vw,96px)]">
             <h1 aria-label={`Caricature artist in ${SITE.areas.join(", ")}. ${SITE.name}`} className="relative max-md:order-2 max-md:-mx-page">
               {/* In the phone layout, this line is the band: the service area in logo
                   yellow on the accent colour, from one edge of the screen to the other. */}
               <span
-                className="kicker mb-2 block [--d:0ms] max-md:mb-0 max-md:bg-primary max-md:py-[6px] max-md:text-center max-md:text-[length:clamp(15px,5.6vw,30px)] max-md:tracking-[0.07em] max-md:whitespace-nowrap max-md:text-logo-yellow max-md:[--d:90ms]"
+                className="kicker mb-2 block [--d:0ms] max-md:mb-0 max-md:bg-primary max-md:py-[6px] max-md:text-center max-md:text-[length:clamp(15px,5.6vw,30px)] max-md:tracking-[0.07em] max-md:whitespace-nowrap max-md:text-logo-yellow max-md:[--d:270ms]"
                 data-m
               >
                 <span className="max-md:sr-only">
@@ -152,7 +138,7 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
               <Title as="span" big text="Speedydoodle Studios" underline="Studios" className="block max-md:sr-only" style={delay(1)} />
             </h1>
             <p
-              className="mt-[18px] max-w-[44ch] text-[clamp(16px,1.6vw,19px)] text-[#dcdcdc] max-md:order-4 max-md:mt-2 max-md:justify-self-center max-md:text-center"
+              className="mt-[18px] max-w-[44ch] text-[clamp(16px,1.6vw,19px)] text-[#dcdcdc] max-md:order-3 max-md:mt-2 max-md:justify-self-center max-md:text-center"
               data-m
               style={delay(3)}
             >
@@ -168,14 +154,14 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
             </div>
           </div>
           <img
-            src={splash560}
-            srcSet={`${splash560} 560w, ${splash1120} 931w`}
+            src={hero560}
+            srcSet={`${hero560} 560w, ${hero929} 929w`}
             sizes="(max-width: 767px) 92vw, 560px"
-            width={931}
-            height={570}
-            alt="A caricature of Mike Arnold at an easel, with drawings of party guests behind"
+            width={929}
+            height={684}
+            alt="A caricature of Mike Arnold at an easel, with drawings of party guests behind and the Speedydoodle Studios logo below"
             fetchPriority="high"
-            className="hero-art block w-full max-w-[560px] justify-self-center max-md:order-3 md:justify-self-end"
+            className="hero-art block w-full max-w-[560px] justify-self-center max-md:order-1 md:justify-self-end"
             data-m
             style={delay(2)}
           />
