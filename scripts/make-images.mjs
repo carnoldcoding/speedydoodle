@@ -13,7 +13,29 @@ const pictures = [
   ["parties.png", "live", [520]],
   ["gifts.png", "custom", [520, 1040]],
   ["logos.png", "logos", [520]],
+  ["books.png", "books", [520, 1040]],
 ];
+
+// The children's books panel: Mike's three covers, from his books site, side by side on the
+// logo yellow, each with an ink edge and a small tilt like the panels. Covers in
+// src/assets/books/, in the order the books site shows them.
+const covers = ["1-jumping-jacks-jitterbug-jamboree.jpg", "2-in-the-middle-of-the-night.jpg", "3-13-halloween-lane.jpg"];
+const tilts = [-3, 2, -2];
+const [canvasWidth, canvasHeight, coverSize, gap] = [1040, 547, 290, 20];
+const placed = await Promise.all(
+  covers.map(async (file, i) => {
+    const cover = await sharp(`${source}/books/${file}`)
+      .resize(coverSize, coverSize, { fit: "cover" })
+      .extend({ top: 4, bottom: 4, left: 4, right: 4, background: "#010101" })
+      .rotate(tilts[i], { background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png()
+      .toBuffer({ resolveWithObject: true });
+    const left = Math.round((canvasWidth - (3 * coverSize + 2 * gap)) / 2 + i * (coverSize + gap) - (cover.info.width - coverSize) / 2);
+    const top = Math.round((canvasHeight - cover.info.height) / 2);
+    return { input: cover.data, left, top };
+  }),
+);
+await sharp({ create: { width: canvasWidth, height: canvasHeight, channels: 3, background: "#fcec04" } }).composite(placed).png().toFile(`${source}/books.png`);
 
 await mkdir(out, { recursive: true });
 for (const [file, name, widths] of pictures) {
