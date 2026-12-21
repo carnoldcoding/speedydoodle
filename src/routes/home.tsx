@@ -4,6 +4,8 @@ import live520 from "@/assets/web/live-520.webp";
 import hero560 from "@/assets/web/hero-560.webp";
 import hero929 from "@/assets/web/hero-929.webp";
 import logos520 from "@/assets/web/logos-520.webp";
+import books520 from "@/assets/web/books-520.webp";
+import books1040 from "@/assets/web/books-1040.webp";
 import { ComicButton } from "@/components/ComicButton";
 import { PicturePanel } from "@/components/PicturePanel";
 import { QuoteBubble } from "@/components/QuoteBubble";
@@ -62,12 +64,31 @@ export async function loader() {
   return { picks: CATEGORIES.map(({ key }) => gallery[key][0]).filter(Boolean), content };
 }
 
-// The three kinds of work, as the three panels of the second section. A panel shows no
-// price: the home page shows the work, and the prices are on the quote form.
-const work = (prices: Prices): { type: QuoteType; gallery: string; title: string; line: string; image: string; imageSet?: string; width: number; height: number; alt: string; tilt: number }[] => [
+// The kinds of work, as the panels of the second section. A panel shows no price: the home
+// page shows the work, and the prices are on the quote form. A panel with a quote type links
+// to its gallery and has a quote button; the children's books panel links to Mike's books
+// site instead (docs/specs/childrens-books-panel.md).
+interface WorkPanel {
+  key: string;
+  quote?: QuoteType;
+  link: string;
+  label: string;
+  title: string;
+  line: string;
+  image: string;
+  imageSet?: string;
+  width: number;
+  height: number;
+  alt: string;
+  tilt: number;
+}
+
+const work = (prices: Prices): WorkPanel[] => [
   {
-    type: "live",
-    gallery: "/gallery/party",
+    key: "live",
+    quote: "live",
+    label: "See our work: Live events",
+    link: "/gallery/party",
     title: "Live events",
     line: `Mike comes to your event and draws your guests on the spot, about ${prices.facesPerHour} faces an hour.`,
     image: live520,
@@ -77,8 +98,10 @@ const work = (prices: Prices): { type: QuoteType; gallery: string; title: string
     tilt: -1.5,
   },
   {
-    type: "custom",
-    gallery: "/gallery/custom",
+    key: "custom",
+    quote: "custom",
+    link: "/gallery/custom",
+    label: "See our work: Custom caricatures",
     title: "Custom caricatures",
     line: "Send us a few photos, and we'll turn them into a one-of-a-kind gift.",
     image: custom520,
@@ -89,8 +112,10 @@ const work = (prices: Prices): { type: QuoteType; gallery: string; title: string
     tilt: 1.2,
   },
   {
-    type: "lni",
-    gallery: "/gallery/logos",
+    key: "lni",
+    quote: "lni",
+    link: "/gallery/logos",
+    label: "See our work: Logos and illustrations",
     title: "Logos and illustrations",
     line: "Got a brand, a book, or a product? We draw for those too.",
     image: logos520,
@@ -98,6 +123,19 @@ const work = (prices: Prices): { type: QuoteType; gallery: string; title: string
     height: 209,
     alt: "A cartoon logo that Mike drew for a restaurant",
     tilt: -1,
+  },
+  {
+    key: "books",
+    link: SITE.books,
+    label: "Children's books by Mike, on the books site (opens in a new tab)",
+    title: "Children's books",
+    line: "Mike writes and draws rhyming picture books for the bedtime shelf.",
+    image: books520,
+    imageSet: `${books520} 520w, ${books1040} 1040w`,
+    width: 1040,
+    height: 547,
+    alt: "The covers of Mike's three children's books: Jumping Jack's Jitterbug Jamboree, In the Middle of the Night, and 13 Halloween Lane",
+    tilt: 1.5,
   },
 ];
 
@@ -177,36 +215,49 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
             </p>
             <Title text="What we offer" underline="offer" />
           </div>
-          <div className="mt-[52px] grid gap-14 md:grid-cols-3 md:gap-10">
-            {work(prices).map((work) => (
-              <article key={work.type} className="pic-group">
-                {/* The picture is the link to the gallery of this kind of work. */}
-                <PicturePanel
-                  to={work.gallery}
-                  label={`See our work: ${work.title}`}
-                  src={work.image}
-                  srcSet={work.imageSet}
-                  sizes="(max-width: 767px) 92vw, 340px"
-                  alt={work.alt}
-                  width={work.width}
-                  height={work.height}
-                  tilt={work.tilt}
-                  shade
-                  className="h-[230px]"
-                />
-                <h3 className="comic mt-[26px] text-[34px] leading-none" data-m>
-                  {work.title}
-                </h3>
-                <p className="mt-[10px] text-[#d6d6d6]" data-m>
-                  {work.line}
-                </p>
-                <div className="mt-7">
-                  <ComicButton to={quotePath(work.type)} size="small" reveal>
-                    Get a quote
-                  </ComicButton>
-                </div>
-              </article>
-            ))}
+          <div className="mt-[52px] grid gap-14 md:grid-cols-2 md:gap-10">
+            {work(prices).map((work) => {
+              // A link outside the site opens in a new tab, as the footer's links do.
+              const outside = work.link.startsWith("http");
+              return (
+                <article key={work.key} className="pic-group">
+                  {/* The picture is the link: to the gallery of this kind of work, or to the books site. */}
+                  <PicturePanel
+                    to={work.link}
+                    newTab={outside}
+                    label={work.label}
+                    src={work.image}
+                    srcSet={work.imageSet}
+                    sizes="(max-width: 767px) 92vw, 540px"
+                    alt={work.alt}
+                    width={work.width}
+                    height={work.height}
+                    tilt={work.tilt}
+                    shade
+                    className="h-[230px]"
+                  />
+                  <h3 className="comic mt-[26px] text-[34px] leading-none" data-m>
+                    {outside ? (
+                      <a href={work.link} target="_blank" rel="noreferrer" className="hover:text-flame">
+                        {work.title}
+                      </a>
+                    ) : (
+                      work.title
+                    )}
+                  </h3>
+                  <p className="mt-[10px] text-[#d6d6d6]" data-m>
+                    {work.line}
+                  </p>
+                  {work.quote && (
+                    <div className="mt-7">
+                      <ComicButton to={quotePath(work.quote)} size="small" reveal>
+                        Get a quote
+                      </ComicButton>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </div>
       </Reveal>
