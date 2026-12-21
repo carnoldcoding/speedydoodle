@@ -15,6 +15,8 @@ interface PicturePanelProps {
   shade?: boolean;
   // With `to`, the panel is a link.
   to?: string;
+  // The link opens in a new tab; for an address outside the site.
+  newTab?: boolean;
   // The name of the link for a screen reader, when the text of the picture does not say
   // where the link goes.
   label?: string;
@@ -25,7 +27,7 @@ interface PicturePanelProps {
 
 // A picture in a comic panel: an ink outline, a red hard shadow, and a small tilt.
 // As a part of a section entrance, it arrives as a sketch and takes its colour.
-export function PicturePanel({ src, srcSet, sizes, alt, width, height, tilt = -1.5, shade, to, label, className, style, children }: PicturePanelProps) {
+export function PicturePanel({ src, srcSet, sizes, alt, width, height, tilt = -1.5, shade, to, newTab, label, className, style, children }: PicturePanelProps) {
   const inside = (
     <>
       <svg className="ink-line size-full" aria-hidden="true">
@@ -42,6 +44,13 @@ export function PicturePanel({ src, srcSet, sizes, alt, width, height, tilt = -1
     style: { "--tilt": `${tilt}deg`, ...style } as CSSProperties,
     "data-m": "",
   };
+  if (to && newTab) {
+    return (
+      <a href={to} target="_blank" rel="noreferrer" aria-label={label} {...shared}>
+        {inside}
+      </a>
+    );
+  }
   return to ? (
     <Link to={to} aria-label={label} {...shared}>
       {inside}

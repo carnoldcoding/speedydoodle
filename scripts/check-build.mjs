@@ -1,5 +1,5 @@
 // Check the built site against the requirements of docs/specs/site-redesign.md and of
-// docs/specs/phone-first-screen.md that a program can check. Run `npm run build` first,
+// docs/specs/phone-first-screen.md and docs/specs/childrens-books-panel.md that a program can check. Run `npm run build` first,
 // then `npm run check`. The check of R34 reads the testimonials from the live server.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -95,6 +95,18 @@ if (home) {
   check("R21", !words(home.html).includes("See the work"), 'the home page still says "See the work"');
   // R22: each panel has a quote button that opens the form with its type chosen.
   for (const type of ["live", "custom", "lni"]) check("R22", links.some((link) => open(link).includes(`href="/services?type=${type}"`)), `no quote button for the type ${type}`);
+  // docs/specs/childrens-books-panel.md R1, R4, R5: a fourth panel, last, whose picture and
+  // title open the children's books site, with no quote button.
+  const groups = home.html.match(/<article class="pic-group[\s\S]*?<\/article>/g) ?? [];
+  check("B1", groups.length === 4, `the "What we offer" band has ${groups.length} panels, not 4`);
+  const books = groups[3] ?? "";
+  const bookLinks = books.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  check("B1", words(books).includes("Children's books"), 'the last panel is not "Children\'s books"');
+  check("B4", bookLinks.some((link) => open(link).includes('href="https://speedydoodlestudios.com/"') && /<img\b/.test(link)), "the books panel's picture is not a link to the books site");
+  check("B4", bookLinks.some((link) => open(link).includes('href="https://speedydoodlestudios.com/"') && words(link).includes("Children's books")), "the books panel's title is not a link to the books site");
+  // The footer link opens the books site in a new tab, so these do too.
+  check("B4", bookLinks.length > 0 && bookLinks.every((link) => /target="_blank"/.test(open(link)) && /rel="noreferrer"/.test(open(link))), "a books panel link does not open a new tab as the footer link does");
+  check("B5", !bookLinks.some((link) => open(link).includes('href="/services')), "the books panel has a quote button");
   // R34: the HTML holds each testimonial that the server has.
   let expected = null;
   try {
