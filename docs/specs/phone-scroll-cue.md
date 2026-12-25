@@ -25,7 +25,7 @@ In:
 
 - The phone layout of the hero, and the space between the hero and the first picture.
 - The start rule of the `Reveal` component, at each width.
-- The entrance of the "What we offer" panels in the phone layout.
+- The entrance of the "What we offer" panels, at each width.
 - `docs/motion.md`, and a note in the first screen spec.
 
 Out:
@@ -48,11 +48,11 @@ Out:
 
 - R4. A scroll section starts when 80 pixels of it, or 20% of its height if that is less, are
   on the screen. The rule applies at each width. The one exception is in R5.
-- R5. In the phone layout, the "What we offer" heading and each of its four panels start on
+- R5. At each width, the "What we offer" heading and each of its four panels start on
   their own. The heading follows R4. A panel starts when 20 pixels of it are on the screen. A
   panel below the screen does not start.
-- R6. In the wide layout, the heading and the four panels start together, one part after
-  another, as they do today.
+- R6. Removed on 2026-12-25 by the user's decision. It said that the heading and the four
+  panels start together in the wide layout.
 - R7. A section that is on the screen at page load starts when the hero entrance ends, 1180 ms
   after it began. If the visitor scrolls before then, the section starts at once.
 - R8. With "reduce motion" on, or with JavaScript off, each part shows finished.
@@ -73,6 +73,8 @@ Out:
 - D3 (panels start on their own). With the new rule, the whole section would start at page
   load, and the lower three panels would play unseen. A panel starts at 20 pixels, not 80,
   because the smallest screens show only 20 to 50 pixels of the first picture with no scroll.
+  On 2026-12-25 the user extended this to the wide layout: at 1280 by 800 pixels, about 100
+  pixels of the section show at page load, so all four panels played below the screen.
 - D4 (the space). Three spaces get smaller in the phone layout: below the band, above the
   heading, and between the heading and the first picture. The sizes are chosen to meet R3.
 - D5 (the wait). The movement starts after the hero ends, so it draws the eye down. A scroll
@@ -95,8 +97,8 @@ By a program, on the built site:
   load, and the fourth panel has not. After a scroll to the fourth panel, it has. (R4, R5)
 - In the same run, "What we offer" has not started 500 ms after the hero began. In a second
   load with a scroll at that time, it starts at once. (R7)
-- At 1280 by 800 pixels, the sentence is displayed, and one start applies to the heading and
-  all four panels. (R2, R6)
+- At 1280 by 800 pixels, the sentence is displayed, and with no scroll no panel has started. After
+  a scroll to the last row, all four panels have. (R2, R5)
 - With "reduce motion" emulated, and in a second load with JavaScript off, the opacity of each
   part is 1. (R8)
 - A read of `docs/motion.md` and the first screen spec shows the changes. (R9, R10)

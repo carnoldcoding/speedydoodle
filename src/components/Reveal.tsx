@@ -21,10 +21,9 @@ export function Reveal({ mode = "scroll", dots, className, children, ...rest }: 
   useEffect(() => {
     const section = ref.current;
     if (!section || mode !== "scroll") return;
-    // In the phone layout, each element with data-part starts on its own. Its value is the
-    // distance in pixels that must be on the screen. Otherwise the section starts as one.
-    const phone = window.matchMedia("not all and (min-width: 768px)").matches;
-    const own = phone ? [...section.querySelectorAll<HTMLElement>("[data-part]")] : [];
+    // Each element with data-part starts on its own. Its value is the distance in pixels
+    // that must be on the screen. A section with no such element starts as one.
+    const own = [...section.querySelectorAll<HTMLElement>("[data-part]")];
     const groups = own.length ? own : [section];
     const stop = new AbortController();
     const ready = firstScreenDone(stop.signal);

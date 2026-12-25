@@ -28,7 +28,7 @@ A section starts when 80 pixels of it are on the screen, or 20% of it if that is
 screen of a page starts at page load. A section that is on the screen at page load waits until the
 entrance of the first screen ends (1180 ms on the home page), or until the visitor scrolls.
 
-In the phone layout, the heading and each panel of "What we offer" start on their own. The heading
+The heading and each panel of "What we offer" start on their own, at each width. The heading
 follows the rule above, and a panel starts when 20 pixels of it are on the screen.
 
 The parts of a section start one after another. `--d` is the delay of a part: its order in the

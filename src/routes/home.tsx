@@ -207,8 +207,8 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
         </div>
       </Reveal>
 
-      {/* 2. What we offer. In the phone layout, the heading and each panel start on their own
-          (data-part), and the space above the first picture is small, so that the picture
+      {/* 2. What we offer. The heading and each panel start on their own (data-part). In the
+          phone layout, the space above the first picture is small, so that the picture
           starts on the first screen (docs/specs/phone-scroll-cue.md). */}
       <Reveal dots className="bg-card px-page py-[clamp(48px,8vw,96px)] max-md:pt-7">
         <div className="mx-auto max-w-content">
