@@ -62,7 +62,7 @@ Out:
 ### The hero of the home page, phone layout
 
 - R8. The hero shows these parts from the top: the logo, the band, the hero artwork, the hero
-  sentence.
+  sentence. Replaced on 2026-12-25 by `docs/specs/phone-scroll-cue.md`: no sentence.
 - R9. The logo is centered and takes approximately 80% of the width of the screen. It is a
   link to the home page. It is sharp on a screen with 3 device pixels for each pixel.
 - R10. The band is as wide as the screen. Its background is the accent colour `#b42401`. Its
@@ -72,11 +72,12 @@ Out:
 - R12. The hero artwork is as wide as the screen less the page margins.
 - R13. The hero shows no headline in text, no "Caricature artist" line, and no button.
 - R14. The hero sentence ("Here at Speedydoodle Studios, we turn weddings ...") is below the
-  hero artwork.
+  hero artwork. Replaced on 2026-12-25 by `docs/specs/phone-scroll-cue.md`: no sentence in the phone layout.
 - R15. On a screen of 393 by 659 pixels and on a screen of 375 by 548 pixels, the bar, the
   logo, the band, and the full hero artwork are visible with no scroll.
 - R16. The entrance runs at page load, in this order: the logo, the band, the hero artwork,
   the hero sentence. Each part uses an animation that the motion timing sheet already has.
+  Replaced on 2026-12-25 by `docs/specs/phone-scroll-cue.md`: no sentence.
 - R17. The HTML of the home page has one `h1`. Its text and its accessible name are the same
   as today at each width: they hold "Caricature artist", the three areas, and "Speedydoodle
   Studios". In the phone layout, the words that are not in the band are hidden from view and
@@ -173,6 +174,7 @@ each decision below.
 - D5 (hero sentence). The sentence moves below the artwork in the phone layout. Rejected:
   removal in the phone layout. It is the one sentence that says what the studio does, and
   Google reads the phone layout of a page first.
+  Replaced on 2026-12-25 by `docs/specs/phone-scroll-cue.md`: the sentence is hidden in the phone layout.
 - D6 (logo yellow). The band text and the lines in the bar use logo yellow, as in the
   mockup. The artistic feel allows one accent colour. The yellow is a colour of the artwork,
   and it shows only next to the logo, so the rule holds. No other part uses it.
