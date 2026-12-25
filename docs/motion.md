@@ -24,7 +24,13 @@ Easing names used below:
 
 ## The entrance of a section
 
-A section starts when 20% of it is on the screen. The first screen of a page starts at page load.
+A section starts when 80 pixels of it are on the screen, or 20% of it if that is less. The first
+screen of a page starts at page load. A section that is on the screen at page load waits until the
+entrance of the first screen ends (1180 ms on the home page), or until the visitor scrolls.
+
+The heading and each panel of "What we offer" start on their own, at each width. The heading
+follows the rule above, and a panel starts when 20 pixels of it are on the screen.
+
 The parts of a section start one after another. `--d` is the delay of a part: its order in the
 section, times 90 ms.
 
@@ -49,16 +55,14 @@ A box is a button, a picture panel, or a speech bubble: a thing with an ink outl
 
 ## The hero of the home page, phone layout
 
-Below 768 pixels, the hero has four parts, and they start at page load in this order. The
-headline and the buttons do not show, so they have no entrance.
+Below 768 pixels, the hero has two parts, and they start at page load in this order. The
+headline, the sentence, and the buttons do not show, so they have no entrance.
 
 | Part | Keyframes | Duration | Delay | Easing |
 |---|---|---|---|---|
-| Logo | `pop` | 320 ms | 0 | bounce |
-| Band | `pop` | 320 ms | 90 ms | bounce |
 | Hero artwork: the rise | `rise` | 400 ms | 180 ms | quick-out |
 | Hero artwork: sketch to colour | `colour` | 700 ms | 480 ms | ease-out |
-| Hero sentence | `pop` | 320 ms | 270 ms | bounce |
+| Band | `pop` | 320 ms | 270 ms | bounce |
 
 In the wide layout, the same line of text is the kicker above the headline, and its delay is 0.
 
