@@ -155,10 +155,11 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
           The wide layout has two columns: the words and the buttons, then the artwork.
           The artwork holds the logo, at its bottom.
           The phone layout (below 768 pixels) has one column, and the artwork is on the
-          first screen: the artwork, the band, the sentence. There, the block of words
+          first screen: the artwork, then the band. There, the block of words
           gives its parts to the grid ("contents"), and each part has its place. The
-          headline and the buttons do not show. */}
-      <Reveal mode="load" dots className="overflow-hidden px-page pt-4 max-md:pb-9 md:pt-[clamp(48px,8vw,96px)]">
+          headline, the sentence, and the buttons do not show, and the band touches the next
+          section, so that the start of that section is on the first screen too. */}
+      <Reveal mode="load" dots className="overflow-hidden px-page pt-4 md:pt-[clamp(48px,8vw,96px)]">
         <div className="mx-auto grid max-w-content items-end gap-4 md:grid-cols-[1.05fr_1fr] md:gap-8">
           <div className="self-center max-md:contents md:pb-[clamp(48px,8vw,96px)]">
             <h1 aria-label={`Caricature artist in ${SITE.areas.join(", ")}. ${SITE.name}`} className="relative max-md:order-2 max-md:-mx-page">
@@ -176,7 +177,7 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
               <Title as="span" big text="Speedydoodle Studios" underline="Studios" className="block max-md:sr-only" style={delay(1)} />
             </h1>
             <p
-              className="mt-[18px] max-w-[44ch] text-[clamp(16px,1.6vw,19px)] text-[#dcdcdc] max-md:order-3 max-md:mt-2 max-md:justify-self-center max-md:text-center"
+              className="mt-[18px] max-w-[44ch] text-[clamp(16px,1.6vw,19px)] text-[#dcdcdc] max-md:hidden"
               data-m
               style={delay(3)}
             >
@@ -206,21 +207,23 @@ function HomePage({ picks }: { picks: Route.ComponentProps["loaderData"]["picks"
         </div>
       </Reveal>
 
-      {/* 2. What we offer. */}
-      <Reveal dots className="bg-card px-page py-[clamp(48px,8vw,96px)]">
+      {/* 2. What we offer. In the phone layout, the heading and each panel start on their own
+          (data-part), and the space above the first picture is small, so that the picture
+          starts on the first screen (docs/specs/phone-scroll-cue.md). */}
+      <Reveal dots className="bg-card px-page py-[clamp(48px,8vw,96px)] max-md:pt-7">
         <div className="mx-auto max-w-content">
-          <div className="text-center">
+          <div className="text-center" data-part={80}>
             <p className="kicker" data-m>
               Take a look around
             </p>
             <Title text="What we offer" underline="offer" />
           </div>
-          <div className="mt-[52px] grid gap-14 md:grid-cols-2 md:gap-10">
+          <div className="mt-6 grid gap-14 md:mt-[52px] md:grid-cols-2 md:gap-10">
             {work(prices).map((work) => {
               // A link outside the site opens in a new tab, as the footer's links do.
               const outside = work.link.startsWith("http");
               return (
-                <article key={work.key} className="pic-group">
+                <article key={work.key} className="pic-group" data-part={20}>
                   {/* The picture is the link: to the gallery of this kind of work, or to the books site. */}
                   <PicturePanel
                     to={work.link}
