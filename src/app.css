@@ -519,28 +519,31 @@ html:not(.js) .quote-dots {
 
 /* A section with data-reveal="scroll" waits until it scrolls into view. The Reveal component
    then adds the class "go". The wait applies only when JavaScript runs (html.js), so a page
-   with no JavaScript shows each part finished. */
-html.js [data-reveal="scroll"]:not(.go) [data-m]:not(.ink-box, .title),
-html.js [data-reveal="scroll"]:not(.go) .ink-fill,
-html.js [data-reveal="scroll"]:not(.go) .ink-in,
-html.js [data-reveal="scroll"]:not(.go) .title .ch,
-html.js [data-reveal="scroll"]:not(.go) .bubble::after,
-html.js [data-reveal="scroll"]:not(.go).dots::before {
-  opacity: 0;
-}
+   with no JavaScript shows each part finished. It applies only when the device allows motion:
+   with "reduce motion" on, no entrance runs, so nothing may wait for one. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal="scroll"]:not(.go) [data-m]:not(.ink-box, .title),
+  html.js [data-reveal="scroll"]:not(.go) .ink-fill,
+  html.js [data-reveal="scroll"]:not(.go) .ink-in,
+  html.js [data-reveal="scroll"]:not(.go) .title .ch,
+  html.js [data-reveal="scroll"]:not(.go) .bubble::after,
+  html.js [data-reveal="scroll"]:not(.go).dots::before {
+    opacity: 0;
+  }
 
-html.js [data-reveal="scroll"]:not(.go) .ink-line rect,
-html.js [data-reveal="scroll"]:not(.go) .underline-ink path,
-html.js [data-reveal="scroll"]:not(.go) .pen-circle path {
-  stroke-dashoffset: 1;
-}
+  html.js [data-reveal="scroll"]:not(.go) .ink-line rect,
+  html.js [data-reveal="scroll"]:not(.go) .underline-ink path,
+  html.js [data-reveal="scroll"]:not(.go) .pen-circle path {
+    stroke-dashoffset: 1;
+  }
 
-html.js [data-reveal="scroll"]:not(.go) .ink-box {
-  box-shadow: 0 0 0 var(--sh);
-}
+  html.js [data-reveal="scroll"]:not(.go) .ink-box {
+    box-shadow: 0 0 0 var(--sh);
+  }
 
-html.js [data-reveal="scroll"]:not(.go) .pic {
-  rotate: 0deg;
+  html.js [data-reveal="scroll"]:not(.go) .pic {
+    rotate: 0deg;
+  }
 }
 
 /* A section runs its entrance when it has the class "go", or at page load when it has
@@ -634,23 +637,5 @@ html.js [data-reveal="scroll"]:not(.go) .pic {
 
   html {
     scroll-behavior: auto;
-  }
-
-  html.js [data-reveal="scroll"]:not(.go) :is([data-m], .ink-fill, .ink-in, .ch),
-  html.js [data-reveal="scroll"]:not(.go) .bubble::after,
-  html.js [data-reveal="scroll"]:not(.go).dots::before {
-    opacity: 1;
-  }
-
-  html.js [data-reveal="scroll"]:not(.go) :is(.ink-line rect, .underline-ink path, .pen-circle path) {
-    stroke-dashoffset: 0;
-  }
-
-  html.js [data-reveal="scroll"]:not(.go) .ink-box {
-    box-shadow: var(--sx) var(--sx) 0 var(--sh);
-  }
-
-  html.js [data-reveal="scroll"]:not(.go) .pic {
-    rotate: var(--tilt, -1.5deg);
   }
 }
